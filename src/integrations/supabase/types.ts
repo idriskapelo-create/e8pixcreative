@@ -20,7 +20,7 @@ export type Database = {
           created_at: string
           editing_type: string
           email: string
-          files: Json
+          files: NonNullable<Json>
           full_name: string
           id: string
           instructions: string
@@ -29,12 +29,13 @@ export type Database = {
           photo_count: number
           turnaround: string
         }
+        ComputedFields: never
         Insert: {
           company?: string
           created_at?: string
           editing_type: string
           email: string
-          files?: Json
+          files?: NonNullable<Json>
           full_name: string
           id?: string
           instructions?: string
@@ -48,7 +49,7 @@ export type Database = {
           created_at?: string
           editing_type?: string
           email?: string
-          files?: Json
+          files?: NonNullable<Json>
           full_name?: string
           id?: string
           instructions?: string
@@ -70,6 +71,7 @@ export type Database = {
           owner_id: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           created_at?: string
@@ -98,6 +100,7 @@ export type Database = {
           role: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: string
@@ -115,8 +118,8 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      claim_studio_owner: { Args: never; Returns: boolean }
-      is_studio_owner: { Args: never; Returns: boolean }
+      claim_studio_owner: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_studio_owner: { Args: Record<PropertyKey, never>; Returns: boolean }
     }
     Enums: {
       [_ in never]: never
