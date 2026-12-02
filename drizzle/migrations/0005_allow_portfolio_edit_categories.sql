@@ -1,0 +1,2 @@
+ALTER TABLE public.portfolio_work DROP CONSTRAINT portfolio_work_category_check;
+ALTER TABLE public.portfolio_work ADD CONSTRAINT portfolio_work_category_check CHECK (category IN ('Interior','Exterior','Day-to-dusk','Virtual staging','Object removal','HDR','Other'));

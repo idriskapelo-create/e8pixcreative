@@ -113,4 +113,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--primary);outline-of
 .media-viewer-meta{display:flex;justify-content:space-between;gap:20px;color:var(--muted-foreground)}
 .media-viewer-close{position:absolute;top:18px;right:18px;background:rgba(20,20,20,.6);border:1px solid var(--border);color:#fff;width:44px;height:44px;display:grid;place-items:center}
 .media-viewer-close:hover{color:var(--primary)}
+
+/* Services page panorama examples */
+.panorama-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.panorama-item{min-width:0}
+.panorama-item .media-button{border:1px solid var(--border);background:var(--card)}
+.panorama-item .media-button img{aspect-ratio:1.7;object-fit:contain}
+.panorama-item .work-meta{margin:14px 0 8px}
+.panorama-item h3{font-family:var(--font-display);font-size:30px}
+@media(max-width:760px){.panorama-grid{grid-template-columns:1fr;gap:26px}}
 @media(max-width:760px){.video-grid{grid-template-columns:1fr}.video-item.portrait{max-width:420px}.media-viewer{padding:16px}.media-viewer-close{top:10px;right:10px}}

@@ -29,6 +29,8 @@ export const curatedVideos: CuratedVideo[] = [
 export const curatedPhotoCategories = [...new Set(curatedPhotos.map((p) => p.category))];
 export const curatedVideoCategories = [...new Set(curatedVideos.map((v) => v.category))];
 
+export const portfolioCategories = ['Interior', 'Exterior', 'Day-to-dusk', 'Virtual staging', 'Object removal', 'HDR', 'Other'] as const;
+
 export const mediaTypeLabels: Record<string, string> = {
   photos: 'Photos',
   videos: 'Videos',
