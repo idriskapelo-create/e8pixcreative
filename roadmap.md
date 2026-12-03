@@ -20,3 +20,8 @@
 - [ ] Email the owner on every project inquiry (blocked: needs a verified sender email domain).
 - [ ] Resolve the single authorized Google upload account (awaiting the user's choice).
 - [ ] Publish the panorama and upload fixes, then verify the live site and GitHub sync.
+
+## Conversion upgrade brief
+- [ ] Improve home-page calls to action, service discovery, portfolio filters/comparison, and inquiry form without replacing working services.
+- [ ] Use the provided 5+ years claim; remove unsupported ratings, statistics, and testimonials.
+- [ ] Add a Google Drive link option and FAQ, then verify SEO, performance, and mobile layouts before publishing.
