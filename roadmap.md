@@ -25,3 +25,4 @@
 - [ ] Improve home-page calls to action, service discovery, portfolio filters/comparison, and inquiry form without replacing working services.
 - [ ] Use the provided 5+ years claim; remove unsupported ratings, statistics, and testimonials.
 - [ ] Add a Google Drive link option and FAQ, then verify SEO, performance, and mobile layouts before publishing.
+- [ ] Configure GitHub Actions to deploy to Cloudflare Pages; keep the current live domain unchanged until deployment and DNS are verified.
