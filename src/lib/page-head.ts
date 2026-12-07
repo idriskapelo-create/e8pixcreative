@@ -52,7 +52,7 @@ export const packagesJsonLd: JsonLd[] = packages.map((p) => ({
   '@context': 'https://schema.org',
   '@type': 'Product',
   name: `${p.name} real estate photo editing package`,
-  description: `Up to ${p.photos} edited photos, ${p.removal} object removals, ${p.dusk} day-to-dusk edits, ${p.revisions} revision round(s), ${p.turnaround} turnaround. Best for ${p.best.toLowerCase()}.`,
+  description: `Up to ${p.photos} standard real-estate edited photos, ${p.revisions} revision round(s), ${p.delivery}. Best for ${p.best.toLowerCase()}.`,
   image: packageImages[p.id],
   brand: { '@type': 'Brand', name: '8pix Creative' },
   offers: { '@type': 'Offer', price: p.price, priceCurrency: 'USD', url: CANONICAL_PACKAGES_URL, availability: 'https://schema.org/InStock' },

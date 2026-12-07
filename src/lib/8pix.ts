@@ -1,8 +1,8 @@
 import { z } from 'zod';
 export const packages = [
- {id:'starter', name:'Starter', price:25, photos:40, removal:3, dusk:2, revisions:1, turnaround:'24–48 hours', best:'Trial / small listings'},
- {id:'professional', name:'Professional', price:60, photos:100, removal:10, dusk:5, revisions:2, turnaround:'24 hours', best:'Regular workflows'},
- {id:'premium', name:'Premium', price:120, photos:200, removal:20, dusk:10, revisions:2, turnaround:'Priority', best:'Agencies / high volume'},
+ {id:'starter', name:'Starter', price:25, photos:40, revisions:1, turnaround:'24–48 hours', delivery:'24–48-hour delivery', best:'Trial / small listings'},
+ {id:'professional', name:'Professional', price:60, photos:100, revisions:2, turnaround:'24 hours', delivery:'Priority processing · target 24-hour delivery', best:'Regular workflows'},
+ {id:'premium', name:'Premium', price:120, photos:200, revisions:2, turnaround:'Priority', delivery:'Priority production scheduling · agreed delivery schedule', best:'Agencies / high volume'},
 ] as const;
 export const WORK_EMAIL = '8pixcreative@gmail.com';
 export const socials = [
@@ -12,7 +12,22 @@ export const socials = [
  {name:'TikTok',url:'https://www.tiktok.com/@8.pixel0'},
  {name:'LinkedIn',url:'https://www.linkedin.com/in/8pix-creative-182605209'},
 ];
-export const addons = [['Additional standard / HDR photo','$0.60 / image'],['Day-to-dusk','$3 / image'],['Complex object removal','$3–$8 / image'],['Background replacement','$5–$15 / image'],['Virtual staging','$10–$20 / image'],['Rush delivery','+30%']];
+export const additionalServices = [
+ {name:'Day-to-dusk editing', price:'From $4.50/photo'},
+ {name:'Minor object removal', price:'From $2'},
+ {name:'Complex object removal', price:'Custom quotation'},
+ {name:'Virtual staging', price:'From $18/room'},
+ {name:'Background replacement', price:'From $5'},
+ {name:'2D floor plans', price:'From $15'},
+ {name:'Video editing', price:'Custom quotation'},
+] as const;
+export const volumeTiers = [
+ {range:'1–99 images', rate:'Standard rate'},
+ {range:'100–299 images', rate:'5% discount'},
+ {range:'300–599 images', rate:'10% discount'},
+ {range:'600–999 images', rate:'15% discount'},
+ {range:'1,000+ images', rate:'Custom quotation'},
+] as const;
 export const requestSchema = z.object({
  package:z.enum(['starter','professional','premium','custom']),
  full_name:z.string().trim().min(2,'Please enter your full name.').max(100),
