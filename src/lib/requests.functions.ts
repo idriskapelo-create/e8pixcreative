@@ -1,5 +1,7 @@
 import { createServerFn } from '@tanstack/react-start';
 import { requestSchema, validateFiles } from './8pix';
+import { env } from 'cloudflare:workers';
+import { sendProjectEmails } from './email.server';
 export const submitEditingRequest = createServerFn({method:'POST'})
  .inputValidator((input:FormData)=>{
   if(!(input instanceof FormData))throw new Error('Invalid request.');
@@ -22,6 +24,14 @@ export const submitEditingRequest = createServerFn({method:'POST'})
      const path=`${id}/${crypto.randomUUID()}-${safeName}`;
      const {error}=await supabaseAdmin.storage.from('editing-uploads').upload(path,file,{contentType:file.type||'application/octet-stream',upsert:false});
      if(error)throw new Error('Photo upload failed. Please try again.');
+     await sendProjectEmails(
+  env as { BREVO_API_KEY?: string },
+  {
+    id,
+    customerEmail: data.values.email,
+    customerName: data.values.full_name,
+  },
+);
      files.push({path,name:file.name,kind});
     }
    }
