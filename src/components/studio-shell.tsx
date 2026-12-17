@@ -33,27 +33,40 @@ export function StudioHeader() {
 
   useEffect(() => {
     if (!open) return;
-
     const close = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setOpen(false);
     };
-
     document.addEventListener('keydown', close);
     return () => document.removeEventListener('keydown', close);
   }, [open]);
 
-  const links = primaryLinks.map((link) => (
-    <Link
-      key={link.to}
-      to={link.to as any}
-      search={link.to === '/contact' ? { package: 'custom' } : {}}
-      activeOptions={{ exact: link.to === '/' }}
-      activeProps={{ className: 'active', 'aria-current': 'page' }}
-      onClick={() => setOpen(false)}
-    >
-      {link.label}
-    </Link>
-  ));
+  const links = primaryLinks.map((link) => {
+    if (link.to === '/contact') {
+      return (
+        <Link
+          key={link.to}
+          to="/contact"
+          search={{ package: 'custom' }}
+          activeProps={{ className: 'active', 'aria-current': 'page' }}
+          onClick={() => setOpen(false)}
+        >
+          {link.label}
+        </Link>
+      );
+    }
+
+    return (
+      <Link
+        key={link.to}
+        to={link.to as any}
+        activeOptions={{ exact: link.to === '/' }}
+        activeProps={{ className: 'active', 'aria-current': 'page' }}
+        onClick={() => setOpen(false)}
+      >
+        {link.label}
+      </Link>
+    );
+  });
 
   return (
     <header className="studio-header">
@@ -92,7 +105,6 @@ export function StudioHeader() {
           aria-label="Mobile navigation"
         >
           {links}
-
           <Button variant="studio" asChild>
             <Link
               to="/contact"
