@@ -1,8 +1,8 @@
-
+```tsx
 import { createFileRoute } from '@tanstack/react-router';
 import { pageHead } from '@/lib/page-head';
 
-export const Route = createFileRoute('/about' as any)({
+export const Route = createFileRoute('/about')({
   staticData: { sitemap: true },
   head: () =>
     pageHead(
@@ -15,7 +15,10 @@ export const Route = createFileRoute('/about' as any)({
 
 function About() {
   return (
-    <main className="site-width" style={{ paddingTop: 80, paddingBottom: 100 }}>
+    <main
+      className="site-width"
+      style={{ paddingTop: 80, paddingBottom: 100 }}
+    >
       <section style={{ maxWidth: 850, marginBottom: 90 }}>
         <p className="eyebrow">WHO WE ARE</p>
 
@@ -37,9 +40,9 @@ function About() {
             color: 'var(--muted-foreground)',
           }}
         >
-          8pix Creative is a real estate media post-production studio
-          focused on transforming property photographs and videos into
-          polished, presentation-ready visuals.
+          8pix Creative is a real estate media post-production studio focused
+          on transforming property photographs and videos into polished,
+          presentation-ready visuals.
         </p>
 
         <p
@@ -52,8 +55,8 @@ function About() {
         >
           We work with real estate photographers, agencies and property
           professionals, providing dependable editing support that helps
-          them maintain consistent visual standards, manage their
-          workload and meet their clients' deadlines.
+          them maintain consistent visual standards, manage their workload
+          and meet their clients' deadlines.
         </p>
       </section>
 
@@ -108,12 +111,13 @@ function About() {
               color: 'var(--muted-foreground)',
             }}
           >
-            To become a trusted global real estate post-production
-            partner, empowering photographers, agencies and property
-            professionals to present properties with confidence.
+            To become a trusted global real estate post-production partner,
+            empowering photographers, agencies and property professionals
+            to present properties with confidence.
           </p>
         </article>
       </section>
     </main>
   );
 }
+```
