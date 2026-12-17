@@ -20,6 +20,9 @@ jobs:
       - name: Generate routes and build
         run: bun run build
 
+      - name: Show generated routes
+        run: grep -n "about" src/routeTree.gen.ts
+
       - name: Verify About route generation
         run: grep -q "'/about'" src/routeTree.gen.ts
 
