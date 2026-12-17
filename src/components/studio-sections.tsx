@@ -12,7 +12,6 @@ import interior from '@/assets/canva-03.jpg';
 import exterior from '@/assets/canva-06.jpg';
 import dusk from '@/assets/canva-27.jpg';
 import dining from '@/assets/canva-21.jpg';
-
 import panoramaInterior from '@/assets/panorama/interior-panorama.jpg';
 import panoramaResidential from '@/assets/panorama/residential-panorama.jpg';
 import panoramaCommercial from '@/assets/panorama/commercial-panorama.jpg';
@@ -23,23 +22,18 @@ export function Hero() {
       <section className="hero site-width">
         <div className="hero-grid">
           <div>
-            <div className="eyebrow micro">
-              Real estate photo & video post-production
-            </div>
+            <div className="eyebrow micro">Real estate post-production studio</div>
 
             <h1>
-              <span className="sr-only">
-                Professional real estate photo and video editing:
-              </span>
-              We edit.
-              <em>You impress.</em>
+              Better property visuals.
+              <em> Better first impressions.</em>
             </h1>
 
             <p className="hero-copy">
-              The property is already worth seeing. Our job is to make sure
-              every image and video presents it at its best. Thoughtful
-              real-estate editing, consistent results, and a workflow built
-              around your deadlines.
+              Your photographs deserve a finishing touch that makes every
+              property stand out. We transform raw real estate images and
+              footage into polished, listing-ready visuals for photographers,
+              agents and property marketing teams.
             </p>
 
             <div className="hero-actions">
@@ -55,6 +49,10 @@ export function Hero() {
                 </Link>
               </Button>
             </div>
+
+            <p className="micro hero-support">
+              Professional editing. Clear communication. Reliable delivery.
+            </p>
           </div>
 
           <div className="hero-art">
@@ -63,27 +61,26 @@ export function Hero() {
         </div>
 
         <div className="hero-footer micro">
-          <span>For photographers, agents & agencies</span>
-          <span>Scroll to explore ↓</span>
-          <span>Editing with intention</span>
+          <span>For photographers & agencies</span>
+          <span>Photo & video editing</span>
+          <span>Built around your workflow</span>
         </div>
       </section>
 
       <section className="stat-band">
         <div className="site-width stat-inner">
           <p>
-            Your photographs create the first impression.
-            The editing helps make it count.
+            You capture the property. We refine the presentation.
           </p>
 
           <div className="stats">
             {[
-              ['PHOTO', 'Real estate photo editing'],
-              ['VIDEO', 'Real estate video editing'],
-              ['POST', 'Professional post-production'],
-            ].map(([name, label]) => (
-              <div key={name}>
-                <div className="stat-number">{name}</div>
+              ['01', 'Interior & exterior editing'],
+              ['02', 'Photo enhancement'],
+              ['03', 'Video post-production'],
+            ].map(([number, label]) => (
+              <div key={number}>
+                <div className="stat-number">{number}</div>
                 <div className="micro stat-label">{label}</div>
               </div>
             ))}
@@ -94,15 +91,12 @@ export function Hero() {
   );
 }
 
-// Interactive hero artwork. Pointer movement is disabled on touch
-// devices and for visitors who prefer reduced motion.
 function HeroArt() {
   const tiltRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const el = tiltRef.current;
-
-    if (!el) return;
+    const element = tiltRef.current;
+    if (!element) return;
 
     if (
       window.matchMedia(
@@ -112,43 +106,43 @@ function HeroArt() {
       return;
     }
 
-    let rx = 0;
-    let ry = 0;
-    let tx = 0;
-    let ty = 0;
-    let raf = 0;
+    let rotateX = 0;
+    let rotateY = 0;
+    let targetX = 0;
+    let targetY = 0;
+    let frame = 0;
 
-    const onMove = (e: PointerEvent) => {
-      const rect = el.getBoundingClientRect();
+    const handlePointer = (event: PointerEvent) => {
+      const bounds = element.getBoundingClientRect();
 
       const visible =
-        rect.bottom > 0 && rect.top < window.innerHeight;
+        bounds.bottom > 0 && bounds.top < window.innerHeight;
 
-      ty = visible
-        ? ((e.clientX - rect.left) / rect.width - 0.5) * 14
+      targetY = visible
+        ? ((event.clientX - bounds.left) / bounds.width - 0.5) * 12
         : 0;
 
-      tx = visible
-        ? ((e.clientY - rect.top) / rect.height - 0.5) * -10
+      targetX = visible
+        ? ((event.clientY - bounds.top) / bounds.height - 0.5) * -8
         : 0;
     };
 
-    const tick = () => {
-      rx += (tx - rx) * 0.06;
-      ry += (ty - ry) * 0.06;
+    const animate = () => {
+      rotateX += (targetX - rotateX) * 0.06;
+      rotateY += (targetY - rotateY) * 0.06;
 
-      el.style.transform =
-        `perspective(1100px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+      element.style.transform =
+        `perspective(1100px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
 
-      raf = requestAnimationFrame(tick);
+      frame = requestAnimationFrame(animate);
     };
 
-    window.addEventListener('pointermove', onMove);
-    raf = requestAnimationFrame(tick);
+    window.addEventListener('pointermove', handlePointer);
+    frame = requestAnimationFrame(animate);
 
     return () => {
-      window.removeEventListener('pointermove', onMove);
-      cancelAnimationFrame(raf);
+      window.removeEventListener('pointermove', handlePointer);
+      cancelAnimationFrame(frame);
     };
   }, []);
 
@@ -164,14 +158,12 @@ function HeroArt() {
         <div className="hero-art-sheen" aria-hidden="true" />
 
         <div className="hero-art-label">
-          A better presentation.
+          Every detail.
           <br />
-          A stronger first impression.
+          Considered.
         </div>
 
-        <span className="photo-caption micro">
-          8PIX / CREATIVE
-        </span>
+        <span className="photo-caption micro">8PIX / CREATIVE</span>
       </div>
     </div>
   );
@@ -199,9 +191,7 @@ export function SectionHeading({
         <h2 className="display-title">{title}</h2>
       </div>
 
-      {description && (
-        <p className="section-intro">{description}</p>
-      )}
+      {description && <p className="section-intro">{description}</p>}
     </div>
   );
 }
@@ -210,25 +200,27 @@ export function ServicesSection() {
   const services = [
     {
       n: '01',
-      name: 'Interior editing',
+      name: 'Interior photo editing',
       copy:
-        'Present every room with balanced exposure, natural colour, and careful detail. The aim is to help viewers appreciate the space without making it look artificial.',
+        'Carefully balanced interiors with natural-looking light, accurate colours and clean architectural lines.',
       tags: [
         'HDR blending',
         'Window pulls',
         'Perspective correction',
+        'Colour balancing',
       ],
       image: interior,
     },
     {
       n: '02',
-      name: 'Exterior editing',
+      name: 'Exterior photo editing',
       copy:
-        'Bring attention to the property, its architecture, and its surroundings through controlled colour, sky, and landscape refinement.',
+        'Refined exterior images that present the property, surroundings and architectural details clearly.',
       tags: [
-        'Sky enhancement',
-        'Landscape refinement',
-        'Architectural detail',
+        'Sky replacement',
+        'Landscape enhancement',
+        'Colour correction',
+        'Detail refinement',
       ],
       image: exterior,
     },
@@ -236,11 +228,12 @@ export function ServicesSection() {
       n: '03',
       name: 'Day-to-dusk editing',
       copy:
-        'Give selected exterior photographs a twilight presentation with believable lighting, balanced tones, and a carefully finished atmosphere.',
+        'Create an inviting twilight atmosphere while maintaining believable lighting and architectural detail.',
       tags: [
         'Twilight conversion',
         'Window illumination',
-        'Natural-looking results',
+        'Sky enhancement',
+        'Natural atmosphere',
       ],
       image: dusk,
     },
@@ -252,21 +245,14 @@ export function ServicesSection() {
         <SectionHeading
           number="01"
           label="What we do"
-          title={
-            <>
-              Every detail has
-              <em> a purpose.</em>
-            </>
-          }
-          description="Good editing does not change the identity of a property. It improves how the existing photographs communicate its space, light, and character."
+          title={<>Editing that makes <em>the difference.</em></>}
+          description="We help property professionals present their listings with polished, consistent and carefully finished visual content."
         />
 
         <div className="service-list">
           {services.map((service) => (
             <article className="service-item" key={service.n}>
-              <span className="service-number">
-                {service.n}
-              </span>
+              <span className="service-number">{service.n}</span>
 
               <h3>{service.name}</h3>
 
@@ -288,9 +274,9 @@ export function ServicesSection() {
         </div>
 
         <p className="package-note">
-          8pix Creative provides real-estate photo and video
-          editing and post-production. Property photography
-          and on-site shoots are not included.
+          8pix Creative provides real estate photo and video editing.
+          We work with images and footage supplied by clients. Property
+          photography and on-site shoots are not included.
         </p>
       </div>
     </section>
@@ -302,22 +288,19 @@ const panoramaExamples = [
     title: 'Panoramic interior',
     context: 'Interior',
     src: panoramaInterior,
-    alt:
-      'Wide panoramic view across an open-plan living room and kitchen',
+    alt: 'Wide panoramic interior view',
   },
   {
     title: 'Residential panorama',
     context: 'Residential',
     src: panoramaResidential,
-    alt:
-      'Panoramic view of a residential street and homes',
+    alt: 'Panoramic residential property view',
   },
   {
     title: 'Commercial panorama',
     context: 'Commercial',
     src: panoramaCommercial,
-    alt:
-      'Wide-angle view of a modern commercial building',
+    alt: 'Panoramic commercial property view',
   },
 ];
 
@@ -330,14 +313,8 @@ export function PanoramaSection() {
         <SectionHeading
           number="02"
           label="Panorama editing"
-          title={
-            <>
-              The whole view,
-              <br />
-              <em>beautifully balanced.</em>
-            </>
-          }
-          description="Panorama editing brings the complete interior or exterior into view, with a consistent finish that is ready for property marketing."
+          title={<>The complete view, <em>beautifully balanced.</em></>}
+          description="Panorama editing brings wide property views together with a consistent, listing-ready finish."
         />
 
         <div className="panorama-grid">
@@ -356,15 +333,11 @@ export function PanoramaSection() {
                 }
                 aria-label={`View ${item.title} enlarged`}
               >
-                <img
-                  src={item.src}
-                  alt={item.alt}
-                  loading="lazy"
-                />
+                <img src={item.src} alt={item.alt} loading="lazy" />
               </button>
 
               <div className="work-meta micro">
-                <span>Panorama edit</span>
+                <span>Panorama editing</span>
                 <span>{item.context}</span>
               </div>
 
@@ -387,21 +360,16 @@ export function WorkSection() {
     <section className="section">
       <div className="site-width">
         <SectionHeading
-          number="02"
+          number="03"
           label="Selected work"
-          title={
-            <>
-              The difference is
-              <em> in the details.</em>
-            </>
-          }
-          description="Explore selected examples of real-estate editing. Each image demonstrates how exposure, colour, perspective, and detail contribute to the final presentation."
+          title={<>A closer look at <em>the details.</em></>}
+          description="Explore examples of property image editing, from interior and exterior refinement to carefully balanced lighting."
         />
 
         <CuratedPhotos />
 
         <div className="work-cta">
-          <span>Thoughtful editing. Consistent presentation.</span>
+          <span>Have a project in mind?</span>
 
           <Button variant="studioGhost" asChild>
             <Link to="/contact" search={{ package: 'custom' }}>
@@ -415,35 +383,37 @@ export function WorkSection() {
 }
 
 export function StandardSection() {
+  const standards = [
+    'A human eye on every frame',
+    'Consistent editing across the set',
+    'Attention to light, colour and detail',
+    'Clear and responsive communication',
+  ];
+
   return (
     <section className="section">
       <div className="site-width standard-grid">
         <div>
           <div className="section-kicker micro">
-            <span>03</span>
-            <span>Our standard</span>
+            <span>04</span>
+            <span>Our approach</span>
           </div>
 
           <h2 className="display-title">
-            Polished,
+            Natural results.
             <br />
-            <em>never plastic.</em>
+            <em>Thoughtful editing.</em>
           </h2>
 
           <p className="section-intro">
-            A property photograph should still feel like the
-            property itself. We focus on natural-looking
-            results, consistent editing, and details that
-            support the original capture.
+            Good editing should improve the image without taking away
+            what makes the property real. We pay attention to the
+            original space, its materials, lighting and architectural
+            character.
           </p>
 
           <ol className="standard-list">
-            {[
-              'Careful attention to every frame',
-              'Consistent colour across the set',
-              'Editing aligned with the agreed deadline',
-              'Clear and responsive communication',
-            ].map((item, index) => (
+            {standards.map((item, index) => (
               <li key={item}>
                 <span>0{index + 1}</span>
                 {item}
@@ -456,23 +426,17 @@ export function StandardSection() {
           <img
             className="standard-image"
             src={dining}
-            alt="Bright dining room with kitchen and garden views"
+            alt="Bright dining room with natural light"
             loading="lazy"
           />
 
           <div className="field-note">
-            <span className="micro">
-              The 8pix approach
-            </span>
-
+            <span className="micro">The 8pix approach</span>
             <p>
-              Preserve the character of the property.
-              Refine the way it is presented.
+              Every property has its own character. Our job is to bring
+              that character forward.
             </p>
-
-            <span className="micro">
-              REAL ESTATE POST-PRODUCTION
-            </span>
+            <span className="micro">DETAIL / BALANCE / CONSISTENCY</span>
           </div>
         </div>
       </div>
@@ -483,19 +447,19 @@ export function StandardSection() {
 export function RhythmSection() {
   const steps = [
     {
-      title: 'Send your photographs',
+      title: 'Share your project',
       description:
-        'Choose a package, share your images and instructions, and tell us what the project requires.',
+        'Choose a package or request a custom quote. Send your photographs, footage and editing instructions.',
     },
     {
-      title: 'We edit your set',
+      title: 'We edit your content',
       description:
-        'Your photographs go through the agreed editing workflow, with attention to consistency, colour, exposure, and presentation.',
+        'Your images are refined according to the agreed editing requirements, style and delivery schedule.',
     },
     {
       title: 'Receive your finished files',
       description:
-        'Your edited files are delivered according to the agreed package or project schedule. Revisions are handled within the package terms.',
+        'Your completed files are delivered digitally. Any agreed revisions are handled through clear communication.',
     },
   ];
 
@@ -503,24 +467,21 @@ export function RhythmSection() {
     <section className="section paper">
       <div className="site-width">
         <div className="section-kicker micro">
-          <span>04</span>
+          <span>05</span>
           <span>How it works</span>
         </div>
 
         <h2 className="display-title">
-          From raw files to
-          <em> ready to list.</em>
+          A straightforward process.
+          <br />
+          <em>From start to finish.</em>
         </h2>
 
         <div className="rhythm-grid">
           {steps.map((step, index) => (
             <article key={step.title}>
-              <span className="service-number">
-                0{index + 1}
-              </span>
-
+              <span className="service-number">0{index + 1}</span>
               <h3>{step.title}</h3>
-
               <p>{step.description}</p>
             </article>
           ))}
@@ -543,25 +504,17 @@ export function PackagesSection() {
     <section className="section pricing-section">
       <div className="site-width">
         <SectionHeading
-          number="05"
-          label="Editing packages"
-          title={
-            <>
-              A sharper listing.
-              <br />
-              <em>A clear price.</em>
-            </>
-          }
-          description="Choose an editing package that matches your project. For larger sets, specialised work, or recurring production, request a custom quotation."
+          number="06"
+          label="Packages & pricing"
+          title={<>Straightforward packages. <em>Clear pricing.</em></>}
+          description="Choose a package that fits your current editing requirements. For larger projects and recurring workflows, request a custom quotation."
         />
 
         <div className="package-grid">
           {packages.map((pkg) => (
             <article
               key={pkg.id}
-              className={`package-card ${
-                pkg.id === 'professional' ? 'featured' : ''
-              }`}
+              className={`package-card ${pkg.id === 'professional' ? 'featured' : ''}`}
             >
               {pkg.id === 'professional' && (
                 <span className="package-badge micro">
@@ -569,9 +522,7 @@ export function PackagesSection() {
                 </span>
               )}
 
-              <h3 className="package-name micro">
-                {pkg.name}
-              </h3>
+              <h3 className="package-name micro">{pkg.name}</h3>
 
               <div className="package-price">
                 ${pkg.price}
@@ -582,16 +533,12 @@ export function PackagesSection() {
                 Up to {pkg.photos} photos
               </p>
 
-              <p className="package-best">
-                {pkg.best}
-              </p>
+              <p className="package-best">{pkg.best}</p>
 
               <ul className="package-features">
                 {[
                   ...included,
-                  `${pkg.revisions} revision ${
-                    pkg.revisions === 1 ? 'round' : 'rounds'
-                  }`,
+                  `${pkg.revisions} revision ${pkg.revisions === 1 ? 'round' : 'rounds'}`,
                   pkg.delivery,
                 ].map((feature) => (
                   <li key={feature}>
@@ -602,17 +549,10 @@ export function PackagesSection() {
               </ul>
 
               <Button
-                variant={
-                  pkg.id === 'professional'
-                    ? 'studio'
-                    : 'studioOutline'
-                }
+                variant={pkg.id === 'professional' ? 'studio' : 'studioOutline'}
                 asChild
               >
-                <Link
-                  to="/contact"
-                  search={{ package: pkg.id }}
-                >
+                <Link to="/contact" search={{ package: pkg.id }}>
                   Select {pkg.name} <ArrowUpRight />
                 </Link>
               </Button>
@@ -621,10 +561,9 @@ export function PackagesSection() {
         </div>
 
         <p className="package-note">
-          These packages cover real-estate photo editing.
-          Photography is not included. Day-to-dusk,
-          object removal, virtual staging, and other
-          specialist services are priced separately.
+          These packages cover real-estate photo editing. Photography
+          and on-site property shoots are not included. Specialist
+          services are priced separately.
         </p>
 
         <section
@@ -635,19 +574,19 @@ export function PackagesSection() {
             <div>
               <div className="section-kicker micro">
                 <span>01</span>
-                <span>Optional extras</span>
+                <span>Specialist editing</span>
               </div>
 
               <h3
                 id="additional-services-title"
                 className="pricing-subsection-title"
               >
-                Additional Services
+                Additional services
               </h3>
             </div>
 
             <p className="section-intro">
-              Add specialist editing when your project calls for it.
+              Add specialist editing when your project requires it.
             </p>
           </div>
 
@@ -673,14 +612,14 @@ export function PackagesSection() {
             <div>
               <div className="section-kicker micro">
                 <span>02</span>
-                <span>Eligible standard per-image orders</span>
+                <span>For larger editing orders</span>
               </div>
 
               <h3
                 id="volume-pricing-title"
                 className="pricing-subsection-title"
               >
-                Volume &amp; Recurring Client Pricing
+                Volume & recurring client pricing
               </h3>
             </div>
           </div>
@@ -695,9 +634,9 @@ export function PackagesSection() {
           </dl>
 
           <p className="pricing-note">
-            Discounts apply to eligible standard per-image
-            editing orders and are not automatically combined
-            with fixed packages or specialised add-ons.
+            Discounts apply to eligible standard per-image editing
+            orders and are not automatically combined with fixed
+            packages or specialised add-ons.
           </p>
         </section>
 
@@ -708,20 +647,20 @@ export function PackagesSection() {
           <div className="partnership-copy">
             <div className="section-kicker micro">
               <span>03</span>
-              <span>Monthly partnerships</span>
+              <span>Ongoing collaboration</span>
             </div>
 
             <h3
               id="partnership-title"
               className="pricing-subsection-title"
             >
-              Need a Reliable Editing Partner?
+              An editing partner for your workflow.
             </h3>
 
             <p>
-              Photographers, real-estate agencies, and
-              editing studios can arrange recurring monthly
-              production agreements.
+              Photographers, real-estate agencies and editing studios
+              can discuss recurring production arrangements with
+              8pix Creative.
             </p>
           </div>
 
@@ -742,11 +681,8 @@ export function PackagesSection() {
             </ul>
 
             <Button variant="studio" asChild>
-              <Link
-                to="/contact"
-                search={{ package: 'custom' }}
-              >
-                Request a Custom Quote <ArrowUpRight />
+              <Link to="/contact" search={{ package: 'custom' }}>
+                Request a custom quote <ArrowUpRight />
               </Link>
             </Button>
           </div>
