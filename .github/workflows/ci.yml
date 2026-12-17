@@ -1,7 +1,6 @@
+
 name: CI
 
-# Runs automatically on every update that reaches GitHub,
-# including changes synced from Lovable.
 on:
   push:
     branches: [main]
@@ -17,6 +16,12 @@ jobs:
 
       - name: Install dependencies
         run: bun install --frozen-lockfile
+
+      - name: Generate routes and build
+        run: bun run build
+
+      - name: Verify About route generation
+        run: grep -q "'/about'" src/routeTree.gen.ts
 
       - name: Typecheck
         run: bunx tsc --noEmit
